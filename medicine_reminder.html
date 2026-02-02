@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Medicine Reminder</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: linear-gradient(135deg, #74ebd5, #9face6);
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .container {
+            background: #fff;
+            padding: 25px;
+            width: 320px;
+            border-radius: 12px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+            text-align: center;
+        }
+
+        h1 {
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            text-align: left;
+            margin-top: 10px;
+            font-weight: bold;
+        }
+
+        input {
+            width: 100%;
+            padding: 8px;
+            margin-top: 5px;
+            border-radius: 5px;
+            border: 1px solid #ccc;
+        }
+
+        button {
+            margin-top: 15px;
+            width: 100%;
+            padding: 10px;
+            background: #5a67d8;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 16px;
+        }
+
+        button:hover {
+            background: #434190;
+        }
+
+        #status {
+            margin-top: 12px;
+            font-weight: bold;
+            color: green;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+    <h1>💊 Medicine Reminder</h1>
+
+    <label>Medicine Name</label>
+    <input type="text" id="medicineName" placeholder="Eg: Paracetamol">
+
+    <label>Reminder Time</label>
+    <input type="time" id="medicineTime">
+
+    <button onclick="setReminder()">Set Reminder</button>
+
+    <div id="status"></div>
+</div>
+
+<script>
+    let reminderSet = false;
+
+    function setReminder() {
+        const name = document.getElementById("medicineName").value;
+        const time = document.getElementById("medicineTime").value;
+        const status = document.getElementById("status");
+
+        if (name === "" || time === "") {
+            alert("Please enter medicine name and time!");
+            return;
+        }
+
+        if (!reminderSet) {
+            reminderSet = true;
+            status.innerText = "Reminder set successfully ✅";
+
+            setInterval(() => {
+                const now = new Date();
+                const currentTime =
+                    now.getHours().toString().padStart(2, '0') + ":" +
+                    now.getMinutes().toString().padStart(2, '0');
+
+                if (currentTime === time) {
+                    alert("💊 Time to take your medicine: " + name);
+                }
+            }, 1000);
+        }
+    }
+</script>
+
+</body>
+</html>
